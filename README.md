@@ -105,14 +105,7 @@ acm_project/
 │   ├── hole_detector.py
 │   ├── hole_coverage.py
 │   └── backtracking.py
-│
-├── planning/
-│   ├── bfs.py
-│   └── theta_star.py
-│
-├── evaluation/
-│   └── metrics.py
-│
+|
 └── visualization/
     └── plotter.py
 main.py

@@ -4,16 +4,23 @@ class Map:
         self.rows = rows
         self.cols = cols
         self.gridMap = np.zeros((rows, cols))
-    def obstacleAdding(self, r: int, c: int):
-        if 0 <= r < self.rows and 0 <= c < self.cols:
-            self.gridMap[r, c] = 1
+    
+    # có phép chuyển đổi từ tọa độ (r, c) sang (x, y) trong hệ trục Oxy cho thuật toán
+    def obstacleAdding(self, x: int, y: int):
+        if 0 <= x < self.cols and 0 <= y < self.rows:
+            self.gridMap[y, x] = 1
         else:
             raise IndexError("Position out of map!")
-    def is_free(self, r: int, c: int):
-        if 0 <= r < self.rows and 0 <= c < self.cols:
-            if self.gridMap[r, c] == 0:
+    def is_free(self, x: int, y: int):
+        if 0 <= x < self.cols and 0 <= y < self.rows:
+            if self.gridMap[y, x] == 0:
                 return True
-            else: 
-                return False
-        else:
-            raise IndexError("Position out of map!")
+        return False
+    
+        
+    def print_map(self):
+        print("Grid Map:")
+        for row in range(self.rows):
+            for col in range(self.cols):
+                print(int(self.gridMap[row, col]), end=" ")
+            print()
