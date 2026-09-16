@@ -3,19 +3,42 @@ from environment.grid_map import Map
 from robot.robot import Robot
 from robot.sensor import Sensor
 from coverage.adaptive_motion import AdaptiveMotion
-from coverage.hole_detector import detect_hole
+from coverage.hole_detector import HoleDetector
 from coverage.backtracking import check_backtrack_available, perform_backtracking
 from visualization.plotter import Plotter
 
 def main():
     # 1. Tạo bản đồ
-    map = Map(10, 10) # Tạo một bản đồ 10x10
-    map.obstacleAdding(3, 0)
-    map.print_map()
+    # Khởi tạo bản đồ 10x10 và viền xung quanh
+    map = Map(8, 8)
+
+    for y in range(8):
+        map.obstacleAdding(0, y)
+        map.obstacleAdding(7, y)
+    for x in range(8):
+        map.obstacleAdding(x, 0)
+        map.obstacleAdding(x, 7)
+
+# Bổ sung các vật cản bên trong (các vị trí có giá trị 1)
+# Lưu ý: Cú pháp obstacleAdding(x, y) với x là cột, y là dòng
+    map.obstacleAdding(3, 2)
+    map.obstacleAdding(3, 3)
+    map.obstacleAdding(3, 4)
+    map.obstacleAdding(4, 2)
+    map.obstacleAdding(5, 2)
+
+
+    map.obstacleAdding(3, 5)
+    map.obstacleAdding(4, 5)
+    map.obstacleAdding(5, 5)
+
+    map.obstacleAdding(5, 6)
+
+    # map.print_map()
     # 2. Tạo robot
-    robot = Robot(0, 0, (1,0)) # Robot bắt đầu tại (0,0) hướng về phía dương trục Ox
-    sensor = Sensor(4.0)
-    
+    robot = Robot(1, 6, (0,-1)) # Robot bắt đầu tại (2,2) hướng về phía dương trục Ox
+    sensor = Sensor(robot, 4.0)
+    hole_detector = HoleDetector(map, robot, sensor)
     # 3. Tạo AdaptiveMotion
     adaptive_motion = AdaptiveMotion(map, robot, sensor)
     t = 0
@@ -25,13 +48,30 @@ def main():
         feasible_dir = adaptive_motion.find_feasible_direction()
         if feasible_dir:
             next_dir = adaptive_motion.dirDecide(feasible_dir)
+            if next_dir != 'F':
+                holes = hole_detector.detect_and_verify_holes(False, next_dir)
+                for hole in holes:
+                    print("Seed:", hole["seed"])
+                    print("Gate:", hole["gate"])
+                    print("Blocking cell:", hole["blocking_cell"])
+                    print("Hole cells:", hole["cells"])
+                    print("Is hole:", hole["is_hole"])
+            else:
+                holes = hole_detector.detect_and_verify_holes(True, next_dir)
+                for hole in holes:
+                    print("Seed:", hole["candidate"])
+                    print("Gate:", hole["gate"])
+                    print("Blocking cell:", hole["blocking_cell"])
+                    print("Hole cells:", hole["cells"])
+                    print("Is hole:", hole["is_hole"])
             if next_dir:
                 adaptive_motion.straight_run(next_dir)
                 t += 1
                 print(f"Time = {t}: Robot moved to ({robot.x}, {robot.y}) | Direction: {robot.dir}")
-            has_hole = detect_hole(robot, map, sensor)
-            if has_hole:
-                pass
+            
+            # has_hole = detect_hole(robot, map, sensor)
+            # if has_hole:
+            #     pass
         else:
             if check_backtrack_available():
                 perform_backtracking(robot, map)

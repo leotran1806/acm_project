@@ -11,12 +11,15 @@ class Map:
             self.gridMap[y, x] = 1
         else:
             raise IndexError("Position out of map!")
+        
     def is_free(self, x: int, y: int):
         if 0 <= x < self.cols and 0 <= y < self.rows:
             if self.gridMap[y, x] == 0:
                 return True
         return False
     
+    def inMap(self, x: int, y: int):
+        return 0 <= x < self.cols and 0 <= y < self.rows
         
     def print_map(self):
         print("Grid Map:")

@@ -1,6 +1,7 @@
 import math
 class Sensor:
-    def __init__(self, sense_range: float):
+    def __init__(self, robot, sense_range: float):
+        self.robot = robot
         self.sense_range = sense_range
         
     def OFS_sensing(self, curPosX: int, curPosY: int, targetX: int, targetY: int, map) -> str:
@@ -10,6 +11,7 @@ class Sensor:
         if distance > math.floor(self.sense_range):
             return "unknown"
         elif map.is_free(targetX, targetY):
+                self.robot.freeCells.add((targetX, targetY))
                 return "free"
         return "blocked"
     

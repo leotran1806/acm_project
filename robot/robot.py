@@ -4,6 +4,8 @@ class Robot:
         self.x = startX
         self.y = startY
         self.dir = initialDir
+        # C_free:
+        self.freeCells = set()
         # C_covered:
         self.covered = set()
         self.covered.add((startX, startY))
