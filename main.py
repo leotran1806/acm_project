@@ -147,7 +147,35 @@ def build_demo_map():
     map.obstacleAdding(5, 6)
 
     return map
+def build_demo_map_2():
+    """
+    Tạo map 8x8 để minh họa:
+        1. Hole coverage
+        2. Global backtracking
 
+    Tất cả ô bên trong ban đầu là free.
+    Sau đó ta biến những ô không thuộc vùng làm việc thành obstacle.
+
+    Tọa độ:
+        +Ox: trái -> phải
+        +Oy: trên -> dưới
+    """
+
+    map = Map(8, 8)
+
+    # 1. Viền ngoài
+    for y in range(8):
+        map.obstacleAdding(0, y)
+        map.obstacleAdding(7, y)
+
+    for x in range(8):
+        map.obstacleAdding(x, 0)
+        map.obstacleAdding(x, 7)
+
+    map.obstacleAdding(3, 1)
+    
+
+    return map
 
 def print_robot_state(robot, t, prefix=""):
     print(
@@ -160,7 +188,7 @@ def print_robot_state(robot, t, prefix=""):
 
 def main():
     # 1. TẠO MÔI TRƯỜNG
-    grid_map = build_demo_map()
+    grid_map = build_demo_map_2()
 
     print("\n--- MAP ---")
     grid_map.print_map()
