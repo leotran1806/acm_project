@@ -141,13 +141,14 @@ class HoleDetector:
             for nextCell in neighbors:
                 if self.crossGate(current, nextCell, gate, candidate):
                     continue
-                if nextCell not in local_map:
-                    return holeCells, False
                 state = self.get_state(nextCell)
                 if state == self.UNKNOWN:
                     return holeCells, False
                 if state != self.FREE_UNCOVERED:
                     continue
+                if state == self.FREE_UNCOVERED and nextCell not in local_map:
+                    print(f'Cell({x}, {y}) not in local Map')
+                    return holeCells, False
                 if nextCell in holeCells:
                     continue
                 holeCells.add(nextCell)

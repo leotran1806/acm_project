@@ -21,9 +21,14 @@ def main():
 
 # Bổ sung các vật cản bên trong (các vị trí có giá trị 1)
 # Lưu ý: Cú pháp obstacleAdding(x, y) với x là cột, y là dòng
+    map.obstacleAdding(2, 2)
+    map.obstacleAdding(2, 3)
+    map.obstacleAdding(2, 4)
+    # map.obstacleAdding(3, 3)
+    # map.obstacleAdding(3, 4)
+    map.obstacleAdding(2, 5)
     map.obstacleAdding(3, 2)
-    map.obstacleAdding(3, 3)
-    map.obstacleAdding(3, 4)
+    map.obstacleAdding(3, 5)
     map.obstacleAdding(4, 2)
     map.obstacleAdding(5, 2)
 
@@ -59,7 +64,7 @@ def main():
             else:
                 holes = hole_detector.detect_and_verify_holes(True, next_dir)
                 for hole in holes:
-                    print("Seed:", hole["candidate"])
+                    print("Candidates:", hole["candidate"])
                     print("Gate:", hole["gate"])
                     print("Blocking cell:", hole["blocking_cell"])
                     print("Hole cells:", hole["cells"])
