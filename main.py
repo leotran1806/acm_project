@@ -10,10 +10,19 @@ from visualization.plotter import Plotter
 def main():
     # 1. Tạo bản đồ
     map = Map(10, 10) # Tạo một bản đồ 10x10
-    map.obstacleAdding(3, 0)
+    for x in range(10):
+        map.obstacleAdding(x, 0)
+        map.obstacleAdding(x, 9)
+    for y in range(10):
+        map.obstacleAdding(0, y)
+        map.obstacleAdding(9, y)
+    map.obstacleAdding(3, 1)
+    map.obstacleAdding(3,2)
+    map.obstacleAdding(1, 6)
+    map.obstacleAdding(2, 1)
     map.print_map()
     # 2. Tạo robot
-    robot = Robot(0, 0, (1,0)) # Robot bắt đầu tại (0,0) hướng về phía dương trục Ox
+    robot = Robot(1, 1, (0,1)) # Robot bắt đầu tại (0,0) hướng về phía dương trục Ox
     sensor = Sensor(4.0)
     
     # 3. Tạo AdaptiveMotion
