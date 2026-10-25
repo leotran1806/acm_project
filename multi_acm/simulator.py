@@ -9,7 +9,7 @@ from .config import CoordConfig
 from .coordinator import Coordinator
 from .grid_utils import getFreeCells, getNeighbors4, isFreeCell
 from .robots.simple_robot import SimpleRobot
-
+from .robots.acm_robot import ACMRobot
 
 # banDoChu: chuỗi nhiều dòng hoặc list chuỗi -> (grid, {id: ô xuất phát})
 def parse(banDoChu):
@@ -143,15 +143,17 @@ def randomStarts(grid, soRobot, rng = None):
 # chạy nhanh với robot giả lập SimpleRobot
 # trả về (coordinator, {id: robot}, kết quả)
 # rng: truyền vào để robot chọn ngẫu nhiên (stress test)
-def runSimple(grid, viTriXuatPhat, config = None, failAt = None, huongBanDau = 'N', tamNhin = 3, rng = None):
+def runSimple(grid, viTriXuatPhat, config = None, failAt = None, huongBanDau = 'N', tamNhin = 3.0, rng = None):
     if config is None:
         config = CoordConfig()
     if not isinstance(viTriXuatPhat, dict):
         viTriXuatPhat = {k: o for k, o in enumerate(viTriXuatPhat)}
     shared = SharedState(viTriXuatPhat)
-    danhSachRobot = [SimpleRobot(k, grid, shared, huongBanDau = huongBanDau, tamNhin = tamNhin,
-                                 rng = None if rng is None else random.Random(rng.random()))
-                     for k in sorted(viTriXuatPhat)]
+    # danhSachRobot = [SimpleRobot(k, grid, shared, huongBanDau = huongBanDau, tamNhin = tamNhin,
+    #                              rng = None if rng is None else random.Random(rng.random()))
+    #                  for k in sorted(viTriXuatPhat)]
+    danhSachRobot = [ACMRobot(k, grid, shared, rho = tamNhin, huongBanDau = huongBanDau,
+                                    sensing= "OFS") for k in sorted(viTriXuatPhat)]
     coord = Coordinator(grid, shared, danhSachRobot, config)
     ketQua = coord.run(failAt = failAt)
     return coord, {r.robotId: r for r in danhSachRobot}, ketQua

@@ -8,6 +8,16 @@ from .simulator import parse, computeCAcc, runSimple, randomBarMap, randomStarts
 from .metrics import computeMetrics
 from .config import CoordConfig
 
+BAN_DO_README3 = """
+##########
+#.......1#
+#.##.###.#
+#.##.##..#
+#.##.....#
+#.##2###.#
+#0#.#....#
+##########
+"""
 BAN_DO_README = """
 ##########
 #0.......#
@@ -35,10 +45,16 @@ def inKetQua(tieuDe, coord, robots, cAcc):
 
 
 def main():
+    
     grid, viTri = parse(BAN_DO_README)
-    coord, robots, kq = runSimple(grid, viTri)
+    coord, robots, kq = runSimple(grid, viTri, CoordConfig("nearest"))
     inKetQua("Ban do README, 2 robot", coord, robots, computeCAcc(grid, viTri.values()))
 
+    grid3, viTri3 = parse(BAN_DO_README3)
+    coord3, robots3, kq3 = runSimple(grid3, viTri3, CoordConfig("nearest"), tamNhin=5.0)
+    inKetQua("Ban do README, 3 robot", coord, robots, computeCAcc(grid3, viTri3.values()))
+    
+    
     rng = random.Random(5)
     grid2 = randomBarMap(30, 30, 10, rng)
     viTri2 = randomStarts(grid2, 4, rng)
@@ -50,8 +66,9 @@ def main():
     try:
         from .viz import plotRun
         plotRun(grid, robots, coord.shared, 'demo_2_robot.png', 'README map - 2 robot')
+        plotRun(grid3, robots3, coord3.shared, 'demo_3_robot.png', 'README map - 3 robot')
         plotRun(grid2, robots2, shared2, 'demo_4_robot_hong.png', '30x30 - 4 robot, robot 2 hong')
-        print("da luu demo_2_robot.png, demo_4_robot_hong.png")
+        print("da luu demo_2_robot.png, da luu demo_3_robot.png, demo_4_robot_hong.png")
     except ImportError:
         print("chua cai matplotlib -> bo qua phan ve")
 
